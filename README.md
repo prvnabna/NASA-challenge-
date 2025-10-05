@@ -1,4 +1,4 @@
-## Space Apps Explorer — Terra Animation Celebration
+## Space Apps Explorer —   Terra Animation Celebration
 
 A static website showcasing Earth stories using NASA Terra/Worldview animations: floods in Pakistan, glaciers, and forest fires in Australia. Built as simple HTML/CSS/JS pages that you can open directly in a browser.
 
