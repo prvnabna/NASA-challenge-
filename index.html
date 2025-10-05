@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Apps Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700;900&family=Overpass:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Splash Page -->
+    <section id="page-splash" class="page is-active" aria-labelledby="splash-title">
+      <div class="container center">
+        <img src="logo-placeholder.svg" alt="NASA Space Apps logo" class="logo" />
+        <h1 id="splash-title" class="title">Space Apps Explorer</h1>
+        <p class="subtitle">Discover challenges across Earth and Space</p>
+        <button class="btn btn-accent" data-nav="content" aria-controls="page-content">Explore</button>
+      </div>
+    </section>
+
+    <!-- Content Page -->
+    <section id="page-content" class="page" aria-labelledby="content-title" hidden>
+      <div class="container">
+        <h2 id="content-title" class="title">Welcome, Explorer</h2>
+        <p class="body">NASA Space Apps Challenge 2025 – Terra Animation Celebration
+Celebrating 25 years of Earth stories through NASA’s Terra satellite, which has captured over 9,000 days of our planet’s changing face. From the devastating Pakistan floods of 2022 to vanishing glaciers and Australia’s fierce bushfires, Terra’s MODIS imagery reveals the truth of our evolving world. Experience Earth’s transformation through dynamic time-lapse animations that blend science, storytelling, and satellite vision—reminding us that while science tells the story, satellites show the truth.</p>
+        <div class="actions">
+          <button class="btn" data-nav="splash" aria-controls="page-splash">Back</button>
+          <button class="btn btn-accent" data-nav="menu" aria-controls="page-menu">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Topic Selection Page -->
+    <section id="page-menu" class="page" aria-labelledby="menu-title" hidden>
+      <div class="container">
+        <h2 id="menu-title" class="title">Choose a Topic</h2>
+        <div class="card-grid">
+          <a class="card" href="flood.html#details" aria-label="Open Flood page (Details)">
+            <span class="card-label">FLOOD</span>
+          </a>
+          <a class="card" href="glaciers.html" aria-label="Open Glaciers page">
+            <span class="card-label">GLACIERS</span>
+          </a>
+          <a class="card" href="fires.html" aria-label="Open Forest Fire page">
+            <span class="card-label">FOREST FIRE</span>
+          </a>
+        </div>
+        <div class="actions">
+          <button class="btn" data-nav="content" aria-controls="page-content">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flood Page -->
+    <section id="page-floods" class="page" aria-labelledby="floods-title" hidden>
+      <div class="container">
+        <h2 id="floods-title" class="title">Flood</h2>
+        <div class="button-row">
+          <a class="btn btn-ghost" href="#">Action 1</a>
+          <a class="btn btn-ghost" href="#">Action 2</a>
+          <a class="btn btn-ghost" href="#">Action 3</a>
+        </div>
+        <div class="actions">
+          <button class="btn" data-nav="menu" aria-controls="page-menu">Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glaciers Page -->
+    <section id="page-glaciers" class="page" aria-labelledby="glaciers-title" hidden>
+      <div class="container">
+        <h2 id="glaciers-title" class="title">Glaciers</h2>
+        <div class="button-row">
+          <a class="btn btn-ghost" href="#">Action 1</a>
+          <a class="btn btn-ghost" href="#">Action 2</a>
+          <a class="btn btn-ghost" href="#">Action 3</a>
+        </div>
+        <div class="actions">
+          <button class="btn" data-nav="menu" aria-controls="page-menu">Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forest Fire Page -->
+    <section id="page-fires" class="page" aria-labelledby="fires-title" hidden>
+      <div class="container">
+        <h2 id="fires-title" class="title">Forest Fire</h2>
+        <div class="button-row">
+          <a class="btn btn-ghost" href="#">Action 1</a>
+          <a class="btn btn-ghost" href="#">Action 2</a>
+          <a class="btn btn-ghost" href="#">Action 3</a>
+        </div>
+        <div class="actions">
+          <button class="btn" data-nav="menu" aria-controls="page-menu">Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    This experience requires JavaScript for smooth transitions.
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
