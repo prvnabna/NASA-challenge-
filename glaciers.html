@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glaciers — Space Apps Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700;900&family=Overpass:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="page is-active" aria-labelledby="title">
+      <div class="container">
+        <div class="actions"><a class="btn" href="index.html#menu">Back to Main Menu</a></div>
+        <h1 id="title" class="title">Glaciers</h1>
+        <p class="body">Choose an action below.</p>
+        <div class="button-row">
+          <a class="btn btn-accent" href="#details">Details</a>
+          <a class="btn btn-ghost" href="#infographic">Infographic Space</a>
+          <a class="btn btn-ghost" href="glaciers-timeline.html">Timeline</a>
+        </div>
+
+        <hr style="border-color: rgba(255,255,255,0.15); margin: 18px 0;">
+
+        <!-- GLACIER RETREAT SECTION (Details) -->
+        <div id="details" class="content-section is-active">
+          <h3>Glacier Retreat (2000–2025)</h3>
+          <p><b>Satellite View (NASA Terra/MODIS & Landsat)</b><br>
+          Using satellite data from 2000 to 2025, the retreat of glaciers around the world is clearly visible.
+          In regions such as the Himalayas, Greenland, and Alaska, glaciers have shown dramatic shrinkage.
+          Terra’s MODIS instrument and Landsat missions provide consistent long-term images, allowing scientists to track ice loss year by year.
+          When comparing early 2000s images with recent ones, large sections of ice have disappeared, exposing bare rock and new lakes.
+          Animated satellite views highlight the shrinking ice cover, with glacier boundaries receding steadily over time.</p>
+
+          <h4>Causes of Glacier Retreat</h4>
+          <ul>
+            <li><b>Rising Temperatures:</b> Global warming has increased average temperatures, especially in polar and mountain regions, speeding up ice melt.</li>
+            <li><b>Heatwaves:</b> Unusually hot summers in regions like the Himalayas and Arctic cause faster seasonal melting.</li>
+            <li><b>Changing Snowfall Patterns:</b> Less snowfall in winter reduces the natural replenishment of glaciers.</li>
+            <li><b>Soot and Pollution:</b> Dark particles from pollution settle on ice, reducing reflectivity (albedo) and making glaciers absorb more heat.</li>
+            <li><b>Climate Change:</b> The long-term warming trend caused by greenhouse gas emissions is the primary driver of glacier retreat worldwide.</li>
+          </ul>
+
+          <h4>Major Impacts</h4>
+          <ul>
+            <li><b>Sea Level Rise:</b> Melting ice from Greenland and Antarctica adds millimeters per year to global sea level, increasing coastal flood risk.</li>
+            <li><b>Water Security:</b> Mountain glaciers act as natural reservoirs. Their loss threatens dry-season water supply for millions in South Asia, the Andes, and Alps.</li>
+            <li><b>Glacial Lake Outburst Floods (GLOFs):</b> Newly formed moraine-dammed lakes can breach suddenly, damaging downstream communities and infrastructure.</li>
+            <li><b>Ecosystems:</b> Cold-water habitats shrink; species adapted to glacier-fed rivers face stress from warmer, lower flows.</li>
+            <li><b>Livelihoods & Tourism:</b> Communities reliant on glacier-fed agriculture, hydropower, and tourism face economic uncertainty.</li>
+          </ul>
+
+          <h4>Regional Highlights</h4>
+          <ul>
+            <li><b>Himalayas:</b> Many small glaciers are thinning rapidly; increased GLOF risk in Nepal, Bhutan, and northern Pakistan.</li>
+            <li><b>Greenland:</b> Outlet glaciers like Jakobshavn have accelerated, contributing notably to global sea level rise.</li>
+            <li><b>Alaska:</b> Tidewater glaciers retreat exposes new fjords; land uplift partially offsets local sea level but ecosystems shift.</li>
+            <li><b>Andes:</b> Tropical glaciers in Peru and Bolivia have lost significant area, threatening dry-season water supplies for cities.</li>
+          </ul>
+
+          <h4>Climate Connection</h4>
+          <p>Glaciers are sensitive thermometers of the climate system. Multi-mission satellite records (MODIS, Landsat, ICESat-2, Sentinel) confirm long-term negative mass balance in most regions, consistent with rising atmospheric and ocean temperatures.</p>
+
+          <h4>Solutions and Adaptation</h4>
+          <ul>
+            <li><b>Mitigation:</b> Reduce greenhouse gas emissions to limit further warming and stabilize cryosphere loss.</li>
+            <li><b>Early Warning:</b> Monitor glacial lakes with satellite and in-situ sensors to forecast GLOFs.</li>
+            <li><b>Water Management:</b> Invest in storage, efficient irrigation, and demand management to adapt to shifting meltwater timing.</li>
+            <li><b>Nature-Based:</b> Restore high-mountain wetlands and vegetation to stabilize slopes and regulate flows.</li>
+            <li><b>Resilient Infrastructure:</b> Plan hydropower, roads, and settlements with updated hazard maps and climate scenarios.</li>
+          </ul>
+
+          <h4>Summary</h4>
+          <ul>
+            <li><b>Clear Trend:</b> Most glaciers have retreated since 2000, with accelerated loss in many regions.</li>
+            <li><b>High Stakes:</b> Implications span water security, hazards, ecosystems, and global sea level.</li>
+            <li><b>Path Forward:</b> Pair global emissions cuts with local adaptation, risk reduction, and continuous satellite monitoring.</li>
+          </ul>
+        </div>
+
+        <!-- Infographic Space -->
+        <div id="infographic" class="content-section">
+          <h4>Infographic Space</h4>
+          <p>Global glacier mass index trend (relative to year 2000 = 100).</p>
+          <div class="chart-container">
+            <canvas id="glacierChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Placeholder for future timeline content -->
+        <div id="timeline" class="content-section"></div>
+      </div>
+    </section>
+  </main>
+  <!-- Chart.js for infographic -->
+  <script id="glacier-chartjs" src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    function initGlacierChartIfAvailable() {
+      try {
+        const el = document.getElementById('glacierChart');
+        if (!el || typeof Chart === 'undefined') return;
+        if (el.dataset.inited) return;
+        el.dataset.inited = '1';
+        const ctx = el.getContext('2d');
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['2000', '2005', '2010', '2015', '2020', '2025'],
+            datasets: [{
+              label: 'Glacier Mass Index (2000=100)',
+              data: [100, 96, 91, 86, 81, 77],
+              backgroundColor: 'rgba(27, 114, 255, 0.6)',
+              borderColor: 'rgba(27, 114, 255, 1)',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { position: 'top' },
+              title: { display: true, text: 'Global Glacier Mass Trend (2000–2025)' }
+            },
+            scales: {
+              y: { beginAtZero: false, suggestedMin: 70, suggestedMax: 102 }
+            }
+          }
+        });
+      } catch (e) { console.error('Glacier chart init failed', e); }
+    }
+
+    function activateGlacierSection(id) {
+      const sections = document.querySelectorAll('.content-section');
+      sections.forEach(s => s.classList.remove('is-active'));
+      const target = document.querySelector(id);
+      if (target) {
+        target.classList.add('is-active');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const btns = document.querySelectorAll('.button-row a[href^="#"]');
+      btns.forEach(b => b.classList.remove('is-selected'));
+      const activeBtn = document.querySelector(`.button-row a[href="${id}"]`);
+      if (activeBtn) activeBtn.classList.add('is-selected');
+      if (id === '#infographic') initGlacierChartIfAvailable();
+    }
+
+    function handleGlacierHash() {
+      const id = (location.hash === '#infographic') ? '#infographic' : '#details';
+      activateGlacierSection(id);
+    }
+
+    window.addEventListener('hashchange', handleGlacierHash);
+    window.addEventListener('DOMContentLoaded', () => {
+      handleGlacierHash();
+      const cdn = document.getElementById('glacier-chartjs');
+      if (cdn) cdn.addEventListener('load', () => { if (location.hash === '#infographic') initGlacierChartIfAvailable(); });
+    });
+  </script>
+  <style>
+    .content-section { display: none; }
+    .content-section.is-active { display: block; }
+    .chart-container { width: 80%; max-width: 700px; margin: 20px auto; }
+    .button-row .btn.is-selected {
+      border-color: rgba(230,255,0,0.6);
+      background: linear-gradient(180deg, rgba(230,255,0,0.18), rgba(230,255,0,0.08));
+      box-shadow: 0 0 0 3px rgba(230,255,0,0.18), 0 8px 18px rgba(0,0,0,0.3);
+    }
+  </style>
+</body>
+</html>
+
+
