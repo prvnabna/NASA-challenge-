@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forest Fire 2022 SEP 07–2022 SEP 30 — Space Apps Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700;900&family=Overpass:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero-wrap { min-height: 60dvh; display: grid; place-items: center; padding: 28px 16px 88px; }
+    .hero-gif { width: min(100%, 720px); height: auto; display: block; margin: 0 auto; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+    .overlay-info { position: fixed; left: 16px; bottom: 16px; right: 16px; background: rgba(0, 0, 0, 0.45); color: #fff; padding: 12px 14px; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; backdrop-filter: blur(6px); }
+    .overlay-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .overlay-actions .btn { padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="actions" style="padding: 16px;">
+      <a class="btn" href="fires-timeline.html">Back to Forest Fire Timeline</a>
+      <a class="btn" href="fires.html#details">Back to Forest Fire</a>
+    </div>
+    <div class="hero-wrap">
+      <img id="heroGif" class="hero-gif" alt="Forest fire satellite view 2022 SEP 07–2022 SEP 30">
+    </div>
+    <div class="container" style="max-width: 800px; padding-bottom: 120px;">
+      <h2 class="title" style="font-size:24px; margin-top: 0;">Period Summary (2022 SEP 07–2022 SEP 30)</h2>
+      <p class="body">Spring 2022 snapshot of fire hotspots and smoke transport, under warm and dry antecedent conditions in parts of Australia. Satellite detections highlight active fire clusters and regional dispersion patterns.</p>
+    </div>
+    <div class="overlay-info">
+      <strong>2022 SEP 07–2022 SEP 30 Snapshot</strong>
+      <p class="body" style="margin: 6px 0 0 0;">Satellite‑observed hotspots and smoke paths during the early spring period of 2022.</p>
+      <div id="gifStatus" class="body" style="margin-top:8px; color:#ffe680;"></div>
+    </div>
+  </main>
+  <script>
+    (function() {
+      const fallbackSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b72ff"/><stop offset="100%" stop-color="#081f4d"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#e6ff00" font-family="Arial, sans-serif" font-weight="700" font-size="24">GIF not found</text><text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="16">Place matching GIF next to this page</text></svg>`);
+      const baseNames = [
+        'nasa-worldview-2022 SEP 07-to-2022 SEP 30',
+        'nasa-worldview-2022%20SEP%2007-to-2022%20SEP%2030',
+        '2022 SEP 07-to-2022 SEP 30',
+        'fires-2022-09'
+      ];
+      const exts = ['gif','GIF','jpg','JPG','jpeg','JPEG','png','PNG','webp','WEBP'];
+      const candidates = [];
+      baseNames.forEach((b) => {
+        exts.forEach((e) => {
+          const local = `${b}.${e}`;
+          candidates.push(local, encodeURI(local));
+        });
+      });
+      const imgEl = document.getElementById('heroGif');
+      const status = document.getElementById('gifStatus');
+      function tryNext(i) {
+        if (i >= candidates.length) { imgEl.src = fallbackSvg; if(status) status.textContent = 'GIF not found. Keep the original filename and place it beside this page.'; return; }
+        const test = new Image();
+        test.onload = function(){ imgEl.src = candidates[i]; if(status) status.textContent = ''; };
+        test.onerror = function(){ tryNext(i+1); };
+        test.src = candidates[i];
+        if(status) status.textContent = 'Loading GIF: ' + candidates[i];
+      }
+      tryNext(0);
+    })();
+  </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forest Fire — Space Apps Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700;900&family=Overpass:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="page is-active" aria-labelledby="title">
+      <div class="container">
+        <div class="actions"><a class="btn" href="index.html#menu">Back to Main Menu</a></div>
+        <h1 id="title" class="title">Forest Fire</h1>
+        <p class="body">Choose an action below.</p>
+        <div class="button-row">
+          <a class="btn btn-accent" href="#details">Details</a>
+          <a class="btn btn-ghost" href="#infographic">Infographic Space</a>
+          <a class="btn btn-ghost" href="fires-timeline.html">Timeline</a>
+        </div>
+
+        <hr style="border-color: rgba(255,255,255,0.15); margin: 18px 0;">
+
+        <!-- AUSTRALIA BUSHFIRES (Details) -->
+        <div id="details" class="content-section is-active">
+          <div class="content-placeholder">
+            <h3>Australia Bushfires (2019–2020) — “Black Summer”</h3>
+            <p><b>Satellite View (NASA Terra/MODIS & Aqua/MODIS)</b><br>
+              During Australia’s 2019–2020 Black Summer, satellite imagery captured extensive fire fronts, towering smoke plumes, and long‑range smoke transport that circled the globe. Persistent heat and drought primed forests and bushland for extreme fire behavior, with pyro‑cumulonimbus clouds injecting smoke into the stratosphere.</p>
+
+            <h3>Causes and Drivers</h3>
+            <ul>
+              <li><b>Record Heatwaves</b> <i>— Australia experienced its hottest and driest year on record in 2019, intensifying fire weather.</i></li>
+              <li><b>Prolonged Drought</b> <i>— Multi‑year rainfall deficits dried fuels across NSW, VIC, and SA.</i></li>
+              <li><b>Climate Change</b> <i>— Long‑term warming trends increased the frequency of extreme fire weather days.</i></li>
+              <li><b>Fuel Load and Winds</b> <i>— Heavy, dry vegetation and strong winds drove rapid fire spread.</i></li>
+              <li><b>Ignitions</b> <i>— Lightning strikes and human activity sparked numerous fires during severe conditions.</i></li>
+            </ul>
+
+            <h3>Major Impacts</h3>
+            <ul>
+              <li><b>Area Burned</b> <i>— ~24 million hectares across Australia.</i></li>
+              <li><b>Lives Lost</b> <i>— Dozens of direct fatalities; smoke exposure linked to hundreds of excess deaths.</i></li>
+              <li><b>Homes Destroyed</b> <i>— Over three thousand homes lost; many towns severely affected.</i></li>
+              <li><b>Air Quality</b> <i>— Hazardous smoke blanketed cities; smoke and aerosols transported around the world.</i></li>
+              <li><b>Wildlife</b> <i>— Billions of animals impacted; widespread habitat loss for iconic species.</i></li>
+              <li><b>Economic Cost</b> <i>— Significant damage to infrastructure, tourism, agriculture, and ecosystems.</i></li>
+            </ul>
+
+            <h3>Climate Connection</h3>
+            <p>Observations show a rise in extreme heat and fire weather in southern and eastern Australia. Satellite records (MODIS, VIIRS, Sentinel) confirm larger burned areas and more intense fire seasons in recent decades, consistent with a warming climate.</p>
+
+            <h3>Response and Recovery</h3>
+            <ul>
+              <li><b>Preparedness</b> <i>— Improved early warning, fuel management, and resilient community planning.</i></li>
+              <li><b>Monitoring</b> <i>— Expanded satellite‑based fire detection, smoke tracking, and air‑quality forecasting.</i></li>
+              <li><b>Ecosystem Recovery</b> <i>— Protect refugia, restore habitats, and support species at risk.</i></li>
+              <li><b>Climate Action</b> <i>— Emissions reduction and adaptation to reduce future fire risk.</i></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- INFOGRAPHIC SPACE (placeholder) -->
+        <div id="infographic" class="content-section" style="padding-top: 16px;">
+          <h2>Infographic Space</h2>
+          <a class="btn" href="#details">← Back to Forest Fire</a>
+          <p class="body">Australia bushfires high-level indicators across selected years.</p>
+          <div class="chart-container">
+            <canvas id="fireChart"></canvas>
+          </div>
+        </div>
+        <div id="timeline"></div>
+      </div>
+    </section>
+  </main>
+  <!-- Chart.js for infographic -->
+  <script id="fire-chartjs" src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    function initFireChartIfAvailable() {
+      try {
+        const el = document.getElementById('fireChart');
+        if (!el || typeof Chart === 'undefined') return;
+        if (el.dataset.inited) return;
+        el.dataset.inited = '1';
+        const ctx = el.getContext('2d');
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['2009–2010', '2013–2014', '2019–2020'],
+            datasets: [
+              {
+                label: 'Area Burned (million ha) — AU',
+                data: [1.2, 1.8, 24.0],
+                backgroundColor: 'rgba(230, 255, 0, 0.6)',
+                borderColor: 'rgba(230, 255, 0, 1)',
+                borderWidth: 1
+              },
+              {
+                label: 'PM2.5 AQ Index (relative)',
+                data: [40, 55, 100],
+                backgroundColor: 'rgba(27, 114, 255, 0.45)',
+                borderColor: 'rgba(27, 114, 255, 1)',
+                borderWidth: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { beginAtZero: true }
+            },
+            plugins: {
+              legend: { position: 'top' },
+              title: { display: true, text: 'Australia Bushfire Indicators' }
+            }
+          }
+        });
+      } catch (e) { console.error('Fire chart init failed', e); }
+    }
+    // Show only the selected section and keep buttons in sync
+    function activateFireSection(id) {
+      const sections = document.querySelectorAll('.content-section');
+      sections.forEach((el) => el.classList.remove('is-active'));
+      const target = document.querySelector(id);
+      if (target) {
+        target.classList.add('is-active');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const buttons = document.querySelectorAll('.button-row a[href^="#"]');
+      buttons.forEach(b => b.classList.remove('is-selected'));
+      const match = document.querySelector(`.button-row a[href="${id}"]`);
+      if (match) match.classList.add('is-selected');
+      if (id === '#infographic') initFireChartIfAvailable();
+    }
+
+    function handleFireHash() {
+      const id = (location.hash === '#infographic') ? '#infographic' : '#details';
+      activateFireSection(id);
+    }
+
+    window.addEventListener('hashchange', handleFireHash);
+    window.addEventListener('DOMContentLoaded', () => {
+      handleFireHash();
+      const cdn = document.getElementById('fire-chartjs');
+      if (cdn) cdn.addEventListener('load', () => { if (location.hash === '#infographic') initFireChartIfAvailable(); });
+    });
+  </script>
+  <style>
+    /* Show only the active section on the fire page */
+    .content-section { display: none; }
+    .content-section.is-active { display: block; }
+    /* Selected tab-like button */
+    .button-row .btn.is-selected {
+      border-color: rgba(230,255,0,0.6);
+      background: linear-gradient(180deg, rgba(230,255,0,0.18), rgba(230,255,0,0.08));
+      box-shadow: 0 0 0 3px rgba(230,255,0,0.18), 0 8px 18px rgba(0,0,0,0.3);
+    }
+    .chart-container { width: 80%; max-width: 700px; margin: 20px auto; }
+  </style>
+</body>
+</html>
+
+
